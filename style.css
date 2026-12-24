@@ -1,0 +1,328 @@
+/* ---------- 1. POORA PAGE ---------- */
+
+* {
+    box-sizing: border-box;      /* padding ko width ke andar gino */
+}
+
+body {
+    margin: 0 auto;              /* page ko beech mein rakho */
+    max-width: 1100px;           /* isse zyada chauda nahi */
+    padding: 0 24px;             /* left-right jagah */
+    background-color: white;
+    color: #1c1917;              /* halka sa kaala */
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;            /* do lines ke beech ki jagah */
+}
+
+section {
+    padding: 48px 0;             /* har section ke upar-neeche jagah */
+}
+
+
+/* ---------- 2. HEADINGS ---------- */
+
+h1 {
+    margin: 0 0 20px;
+    max-width: 850px;
+    font-size: clamp(40px, 8vw, 80px);   /* phone par chota, PC par bada */
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+p {
+    margin: 0;
+}
+
+
+/* ---------- 3. MENU ---------- */
+
+nav {
+    display: flex;               /* links ko ek line mein lao */
+    flex-wrap: wrap;             /* jagah kam ho toh neeche aa jao */
+    gap: 8px 24px;
+    padding: 24px 0;
+}
+
+nav a {
+    color: #1c1917;
+    text-decoration: none;       /* link ki underline hatao */
+}
+
+nav a:hover {                    /* jab mouse upar aaye */
+    color: #c2410c;
+}
+
+nav .logo {
+    margin-right: auto;          /* baaki links ko right mein bhejo */
+    font-weight: 800;
+}
+
+nav .active {                    /* jis page par abhi ho */
+    border-bottom: 3px solid #f97316;
+}
+
+
+/* ---------- 4. INTRO ---------- */
+
+.special {                       /* orange highlight */
+    padding: 0 10px;
+    background-color: #f97316;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.big-text {
+    margin-bottom: 28px;
+    max-width: 600px;
+    font-size: 21px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;          /* button ke andar jagah */
+    border-radius: 8px;          /* gol kone */
+    background-color: #1c1917;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #c2410c;
+}
+
+
+/* ---------- 5. EDITING TIMELINE ---------- */
+
+.timeline {
+    position: relative;          /* playhead isi ke andar chalega */
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 12px;
+    background-color: #f5f5f4;
+}
+
+.track {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.clip {
+    flex: 1;                     /* 1 hissa jagah */
+    overflow: hidden;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wide  { flex: 2; }              /* 2 hissa jagah */
+.wider { flex: 4; }              /* 4 hissa jagah */
+
+.orange { background-color: #f97316; }
+.dark   { background-color: #1c1917; color: white; }
+.light  { background-color: #fed7aa; }
+
+.playhead {                      /* chalne wali line */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4%;
+    width: 3px;
+    background-color: #dc2626;
+    animation: play 8s linear infinite;
+}
+
+@keyframes play {                /* editing jaisa keyframe! */
+    from { left: 4%; }
+    to   { left: 96%; }
+}
+
+
+/* ---------- 6. CARDS AUR REELS ---------- */
+
+.grid {
+    display: grid;               /* cards ko side by side rakho */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    padding: 28px;
+    border-radius: 12px;
+    background-color: #f5f5f4;
+}
+
+.reel video {
+    width: 100%;
+    margin-bottom: 12px;
+    aspect-ratio: 9 / 16;        /* reel ka size */
+    border-radius: 12px;
+    background-color: #1c1917;
+    object-fit: cover;
+}
+
+
+/* ---------- 7. LISTS ---------- */
+
+ol {
+    margin: 0;
+    padding-left: 28px;
+}
+
+ol li {
+    padding: 8px 0 8px 8px;
+}
+
+ol li::marker {                  /* sirf 1, 2, 3 number */
+    color: #c2410c;
+    font-weight: 800;
+}
+
+.row {
+    padding: 20px 0;
+    border-top: 1px solid #d6d3d1;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;            /* list ke dots hatao */
+}
+
+.skills li {
+    padding: 8px 18px;
+    border-radius: 8px;
+    background-color: #fed7aa;
+}
+
+
+/* ---------- 8. CONTACT AUR FOOTER ---------- */
+
+.contact {
+    margin: 48px 0;
+    padding: 48px 32px;
+    border-radius: 12px;
+    background-color: #f97316;
+}
+
+.contact h2 {
+    margin-bottom: 8px;
+}
+
+.contact p {
+    margin-bottom: 24px;
+}
+
+footer {
+    padding: 0 0 32px;
+    font-size: 15px;
+}
+
+
+/* ---------- 9. PHONE KE LIYE ---------- */
+
+@media (max-width: 600px) {
+    nav       { gap: 8px 16px; font-size: 16px; }
+    nav .logo { width: 100%; }
+    .timeline { padding: 12px; }
+    .clip     { padding: 8px; font-size: 12px; }
+}
+
+/* Jinhone animation band rakha hai, unke liye line na chale */
+@media (prefers-reduced-motion: reduce) {
+    .playhead { animation: none; left: 35%; }
+}
+
+
+/* ---------- 10. REELS AUR PLAY BUTTON ---------- */
+
+.shorts {
+    display: flex;               /* side by side */
+    gap: 20px;                   /* videos ke beech jagah */
+    overflow-x: auto;            /* phone par swipe */
+}
+
+.player {
+    position: relative;          /* button isi ke upar baithega */
+    flex: none;                  /* video ko dabne mat do */
+    overflow: hidden;
+    width: 250px;
+    height: 444px;               /* 9:16 size */
+    border-radius: 12px;
+    background-color: #1c1917;
+    cursor: pointer;
+}
+
+.player video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.player button {                 /* orange gol button */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 68px;
+    border: none;
+    border-radius: 50%;          /* poora gol */
+    background-color: #f97316;
+    cursor: pointer;
+    transform: translate(-50%, -50%);   /* bilkul beech mein */
+}
+
+.player button::before {         /* play icon: tikona */
+    content: "";
+    position: absolute;
+    inset: 21px 20px 21px 25px;
+    background-color: #1c1917;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.player.playing button {         /* chalte waqt button chhupa do */
+    opacity: 0;
+}
+
+.player.playing:hover button,
+.player.playing button:focus-visible {   /* mouse laane par pause dikhao */
+    opacity: 1;
+}
+
+.player.playing button::before { /* pause icon: do line */
+    inset: 21px;
+    clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
+}
+
+@media (max-width: 600px) {      /* sirf phone par */
+    .shorts {
+        gap: 14px;
+        scroll-snap-type: x mandatory;   /* swipe par video sahi jagah ruke */
+    }
+
+    .player {
+        width: 78%;              /* agli video thodi si dikhe */
+        height: auto;
+        aspect-ratio: 9 / 16;
+        scroll-snap-align: start;
+    }
+}
